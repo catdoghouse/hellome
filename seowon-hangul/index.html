@@ -1936,20 +1936,32 @@
       if(cb){ cb(); }
     }
     if(!canSpeak){ window.setTimeout(finish, 800); return; }
+
+    function run(){
+      try{
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = lang || 'en-US';
+        u.rate = rate || 0.85;
+        u.pitch = 1.05;
+        u.volume = 1;
+        var v = voiceFor(lang);
+        if(v){ u.voice = v; }
+        u.onend = finish;
+        u.onerror = finish;
+        window.speechSynthesis.speak(u);
+      }catch(e){
+        window.setTimeout(finish, 800);
+      }
+    }
+
+    // iOS는 cancel 직후 바로 speak하면 소리를 건너뛰는 경우가 있어 잠깐 쉬었다 말함
     try{
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = lang || 'en-US';
-      u.rate = rate || 0.85;
-      u.pitch = 1.05;
-      u.volume = 1;
-      var v = voiceFor(lang);
-      if(v){ u.voice = v; }
-      u.onend = finish;
-      u.onerror = finish;
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(u);
+      var busy = false;
+      try{ busy = !!(window.speechSynthesis.speaking || window.speechSynthesis.pending); }catch(e2){ busy = false; }
+      if(busy){ window.speechSynthesis.cancel(); window.setTimeout(run, 120); }
+      else { run(); }
       // onend가 오지 않는 기기에서도 다음 문장으로 넘어가게
-      window.setTimeout(finish, Math.max(1600, Math.round(String(text).length * 140)));
+      window.setTimeout(finish, Math.max(1900, Math.round(String(text).length * 140)));
     }catch(e){
       window.setTimeout(finish, 800);
     }
