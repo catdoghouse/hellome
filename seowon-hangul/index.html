@@ -456,6 +456,215 @@
     box-shadow:0 7px 16px rgba(60,190,130,.28);
   }
 
+  /* ---------- 대메뉴 ---------- */
+  .menu{
+    display:flex;
+    gap:5px;
+    background:#ffe7cf;
+    border-radius:18px;
+    padding:5px;
+    margin:0 0 6px;
+  }
+  .menu-btn{
+    flex:1;
+    border:0;
+    background:transparent;
+    border-radius:14px;
+    padding:10px 4px;
+    font-family:inherit;
+    font-size:clamp(13px,3.6vw,16px);
+    font-weight:900;
+    color:#a58a70;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:background .18s, color .18s, box-shadow .18s, transform .12s;
+  }
+  .menu-btn:active{ transform:scale(.97); }
+  .menu-btn.active{
+    background:#fff;
+    color:#5b4433;
+    box-shadow:0 4px 12px rgba(203,150,104,.22);
+  }
+
+  /* ---------- 등원길 · 하원길 공통 ---------- */
+  .sec-title{
+    margin:14px 4px 8px;
+    font-size:clamp(16px,4.4vw,19px);
+    font-weight:900;
+    color:#7a5c46;
+  }
+  .radio-card, .story-card{ text-align:center; }
+  .radio-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:2px;
+  }
+  .radio-badge{
+    font-size:12.5px;
+    font-weight:900;
+    color:#8a6a4f;
+    background:#fff3e3;
+    border-radius:999px;
+    padding:4px 10px;
+  }
+  .radio-count{
+    font-size:12.5px;
+    font-weight:900;
+    color:#b08a67;
+  }
+  .radio-word{
+    margin:4px 0 0;
+    font-size:clamp(38px,12vw,62px);
+    font-weight:900;
+    color:#33456b;
+    line-height:1.12;
+    letter-spacing:-.5px;
+    word-break:break-word;
+  }
+  .radio-ko{
+    margin:0 0 4px;
+    font-size:clamp(18px,5vw,24px);
+    font-weight:900;
+    color:#ff8fab;
+  }
+  .radio-sentence{
+    margin:0 0 12px;
+    font-size:clamp(15px,4.2vw,19px);
+    font-weight:800;
+    color:#5f4c3d;
+    line-height:1.4;
+    word-break:keep-all;
+    min-height:1.4em;
+  }
+  .radio-actions{ display:flex; flex-direction:column; gap:8px; }
+  .radio-note{
+    margin:10px 2px 0;
+    font-size:12.5px;
+    font-weight:800;
+    color:#a58a70;
+    line-height:1.5;
+  }
+
+  /* 동요 카드 */
+  .song{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    background:#fff;
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    padding:10px;
+    margin-bottom:10px;
+  }
+  .song-thumb{
+    position:relative;
+    flex:0 0 auto;
+    width:104px;
+    height:62px;
+    border-radius:12px;
+    overflow:hidden;
+    display:block;
+    background:#ffe9d6;
+    text-decoration:none;
+  }
+  .song-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .song-thumb .song-play{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size:22px;
+    text-shadow:0 1px 8px rgba(0,0,0,.55);
+  }
+  .song-info{ min-width:0; flex:1 1 auto; }
+  .song-title{
+    margin:0;
+    font-size:15px;
+    font-weight:900;
+    color:#4a3a30;
+    line-height:1.25;
+    word-break:keep-all;
+  }
+  .song-sub{
+    margin:2px 0 7px;
+    font-size:12px;
+    font-weight:800;
+    color:#a58a70;
+  }
+  .song-actions{ display:flex; flex-wrap:wrap; gap:6px; }
+  .mini-btn{
+    display:inline-block;
+    border:2px solid #ffd9b8;
+    background:#fffaf3;
+    color:#8a6a4f;
+    border-radius:999px;
+    padding:7px 11px;
+    font-family:inherit;
+    font-size:12.5px;
+    font-weight:900;
+    text-decoration:none;
+    cursor:pointer;
+  }
+  .mini-btn:active{ transform:scale(.96); }
+  .mini-btn.on{ background:#ffe1b8; border-color:#ffc684; color:#7a4d00; }
+  #storyKoBtn{ margin-top:10px; padding:9px 13px; }
+
+  /* 하원길 동화 */
+  .story-title{
+    margin:2px 0 0;
+    font-size:clamp(17px,4.6vw,20px);
+    font-weight:900;
+    color:#3d4a63;
+    line-height:1.25;
+  }
+  .story-sub-ko{
+    margin:2px 0 8px;
+    font-size:13px;
+    font-weight:800;
+    color:#8d7866;
+  }
+  .story-line{
+    margin:0 0 4px;
+    font-size:clamp(15px,4.1vw,18px);
+    font-weight:800;
+    color:#4a3a30;
+    line-height:1.45;
+    word-break:keep-all;
+    min-height:2.9em;
+  }
+  .story-ko{
+    margin:0 0 12px;
+    font-size:13.5px;
+    font-weight:800;
+    color:#8a6a4f;
+    line-height:1.4;
+    word-break:keep-all;
+    min-height:2.8em;
+  }
+  .story-list{ display:flex; flex-direction:column; gap:8px; }
+  .story-chip{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    border:2.5px solid #ffe0c2;
+    background:#fff;
+    border-radius:16px;
+    padding:11px 14px;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:900;
+    color:#6b584a;
+    text-align:left;
+    cursor:pointer;
+  }
+  .story-chip:active{ transform:scale(.99); }
+  .story-chip.active{ border-color:#ffb35c; background:#fff6e8; }
+
   /* ---------- overlays ---------- */
   #banner{
     position:fixed;
@@ -558,7 +767,10 @@
   /* 아주 낮은 화면(브라우저 툴바가 보이는 아이폰 등)에서도 한 화면 유지 */
   @media (max-height:620px){
     .title{ font-size:16px; }
-    .tab{ padding:8px 4px; }
+    .menu{ margin-bottom:5px; }
+    .menu-btn{ padding:7px 4px; }
+    .tabs{ margin-bottom:5px; }
+    .tab{ padding:6px 4px; }
     .card{ padding:7px 10px; }
     .emoji{ font-size:clamp(48px,10dvh,80px); }
     .speak{ padding:9px 16px; }
@@ -582,14 +794,22 @@
     </div>
   </header>
 
-  <nav class="tabs" role="tablist">
-    <button class="tab active" id="tabFind" type="button" role="tab">👂 진짜 글자 찾기</button>
-    <button class="tab" id="tabWrite" type="button" role="tab">✏️ 손가락 따라 쓰기</button>
+  <nav class="menu" role="tablist" aria-label="대메뉴">
+    <button class="menu-btn active" id="menuHangul" type="button" role="tab" aria-selected="true">🧩 한글공부</button>
+    <button class="menu-btn" id="menuGo" type="button" role="tab" aria-selected="false">🚗 등원길</button>
+    <button class="menu-btn" id="menuHome" type="button" role="tab" aria-selected="false">🌙 하원길</button>
   </nav>
 
   <main>
-    <!-- 모드 1 -->
-    <section id="findView" class="view active">
+    <!-- 대메뉴 1 : 한글공부 -->
+    <section id="hangulMenu" class="panel">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" id="tabFind" type="button" role="tab">👂 진짜 글자 찾기</button>
+        <button class="tab" id="tabWrite" type="button" role="tab">✏️ 손가락 따라 쓰기</button>
+      </nav>
+
+      <!-- 모드 1 -->
+      <section id="findView" class="view active">
 
       <div id="startView" class="start">
         <div class="start-emoji">🐣</div>
@@ -646,6 +866,84 @@
         </div>
       </div>
     </section>
+
+    </section>
+    <!-- /대메뉴 1 : 한글공부 -->
+
+    <!-- 대메뉴 2 : 등원길 -->
+    <section id="goView" class="panel hidden">
+      <div class="card radio-card">
+        <div class="radio-head">
+          <span class="radio-badge" id="radioState">⏹ 정지</span>
+          <span class="radio-count" id="radioCount">1 / 18</span>
+        </div>
+        <div class="radio-word" id="radioWord">Apple</div>
+        <div class="radio-ko" id="radioKo">사과</div>
+        <p class="radio-sentence" id="radioSentence">I like apples.</p>
+        <div class="radio-actions">
+          <button class="big-btn" id="radioPlay" type="button">▶ 영어 라디오 재생</button>
+          <button class="big-btn ghost" id="radioStop" type="button">⏹ 정지</button>
+        </div>
+        <p class="radio-note">차에서 블루투스로 크게 틀어놓고 들어요 🎧<br>단어 → 뜻 → 문장 순서로 계속 이어져요</p>
+      </div>
+
+      <h2 class="sec-title">🎵 추천 영어 동요</h2>
+
+      <article class="song">
+        <a class="song-thumb" href="https://www.youtube.com/watch?v=yCjJyiqpAuU" target="_blank" rel="noopener">
+          <img src="https://img.youtube.com/vi/yCjJyiqpAuU/hqdefault.jpg" alt="반짝반짝 작은 별 영상 썸네일" loading="lazy">
+          <span class="song-play">▶</span>
+        </a>
+        <div class="song-info">
+          <p class="song-title">반짝반짝 작은 별</p>
+          <p class="song-sub">Super Simple Songs · 영어 동요</p>
+          <div class="song-actions">
+            <a class="mini-btn" href="https://www.youtube.com/watch?v=yCjJyiqpAuU" target="_blank" rel="noopener">유튜브에서 열기 ↗</a>
+            <button class="mini-btn" id="melodyTwinkle" type="button">🔔 멜로디로 듣기</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="song">
+        <a class="song-thumb" href="https://www.youtube.com/watch?v=YVVTZgwYwVo" target="_blank" rel="noopener">
+          <img src="https://img.youtube.com/vi/YVVTZgwYwVo/hqdefault.jpg" alt="Let It Go 영상 썸네일" loading="lazy">
+          <span class="song-play">▶</span>
+        </a>
+        <div class="song-info">
+          <p class="song-title">Let It Go (겨울왕국)</p>
+          <p class="song-sub">DisneyMusicVEVO · Idina Menzel</p>
+          <div class="song-actions">
+            <a class="mini-btn" href="https://www.youtube.com/watch?v=YVVTZgwYwVo" target="_blank" rel="noopener">유튜브에서 열기 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <p class="radio-note">유튜브 영상은 앱 안에서 바로 재생되지 않아요. 열기를 누르면 유튜브 앱에서 재생돼요.</p>
+    </section>
+
+    <!-- 대메뉴 3 : 하원길 -->
+    <section id="homeView" class="panel hidden">
+      <div class="card story-card">
+        <div class="radio-head">
+          <span class="radio-badge" id="storyState">⏹ 정지</span>
+          <span class="radio-count" id="storyProgress">1 / 8</span>
+        </div>
+        <h2 class="story-title" id="storyTitle">The Tortoise and the Hare</h2>
+        <p class="story-sub-ko" id="storyTitleKo">거북이와 토끼</p>
+        <p class="story-line" id="storyLine">A hare laughs at a slow tortoise.</p>
+        <p class="story-ko" id="storyKoLine">토끼가 느린 거북이를 비웃었어요.</p>
+        <div class="radio-actions">
+          <button class="big-btn" id="storyPlay" type="button">▶ 영어 동화 듣기</button>
+          <button class="big-btn ghost" id="storyStop" type="button">⏹ 정지</button>
+        </div>
+        <button class="mini-btn on" id="storyKoBtn" type="button" aria-pressed="true">🇰🇷 한국어 해설 함께 (켜짐)</button>
+      </div>
+
+      <h2 class="sec-title">📚 동화 고르기</h2>
+      <div class="story-list" id="storyList"></div>
+      <p class="radio-note">천천히(0.85배) 읽어줘요. 잠깐 졸아도 괜찮아요 🌙</p>
+    </section>
+
   </main>
 </div>
 
@@ -1537,7 +1835,415 @@
   on(window, 'orientationchange', onResize);
 
   /* =========================================================
-     10. 시작
+     10. 대메뉴 (한글공부 · 등원길 · 하원길)
+     ========================================================= */
+  var MENU_LIST = [
+    { key:'hangul', btn:'menuHangul', view:'hangulMenu' },
+    { key:'go', btn:'menuGo', view:'goView' },
+    { key:'home', btn:'menuHome', view:'homeView' }
+  ];
+  var currentMenu = 'hangul';
+
+  function stopSpeech(){
+    try{ if(canSpeak){ window.speechSynthesis.cancel(); } }catch(e){}
+  }
+
+  function switchMenu(key){
+    currentMenu = key;
+    for(var i = 0; i < MENU_LIST.length; i++){
+      var m = MENU_LIST[i];
+      var b = $(m.btn), v = $(m.view);
+      if(b){
+        if(m.key === key){
+          b.classList.add('active');
+          b.setAttribute('aria-selected', 'true');
+        } else {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        }
+      }
+      if(v){
+        if(m.key === key){ v.classList.remove('hidden'); }
+        else { v.classList.add('hidden'); }
+      }
+    }
+    if(key !== 'go'){ stopRadio(); stopMelody(); }
+    if(key !== 'home'){ stopStory(); }
+    if(key === 'go' || key === 'home'){ stopSpeech(); }
+  }
+
+  for(var mi = 0; mi < MENU_LIST.length; mi++){
+    (function(m){
+      on($(m.btn), 'click', function(){
+        interacted = true;
+        playTone(600, 0.07, 0);
+        switchMenu(m.key);
+      });
+    })(MENU_LIST[mi]);
+  }
+
+  /* =========================================================
+     11. 등원길 · 영어 단어·문장 라디오
+     ========================================================= */
+  var ENGLISH_WORDS = [
+    { en:'Apple', ko:'사과', sentence:'I like apples.' },
+    { en:'Banana', ko:'바나나', sentence:'The banana is yellow.' },
+    { en:'Cat', ko:'고양이', sentence:'The cat says meow.' },
+    { en:'Dog', ko:'강아지', sentence:'The dog runs fast.' },
+    { en:'Rainbow', ko:'무지개', sentence:'Look at the rainbow!' },
+    { en:'Sun', ko:'해', sentence:'The sun is bright.' },
+    { en:'Moon', ko:'달', sentence:'The moon is in the sky.' },
+    { en:'Star', ko:'별', sentence:'I see a little star.' },
+    { en:'Book', ko:'책', sentence:'Let us read a book.' },
+    { en:'Milk', ko:'우유', sentence:'I drink milk every day.' },
+    { en:'Car', ko:'자동차', sentence:'The car goes beep beep.' },
+    { en:'Flower', ko:'꽃', sentence:'The flower is pretty.' },
+    { en:'Water', ko:'물', sentence:'Please drink some water.' },
+    { en:'Happy', ko:'행복한', sentence:'I am happy today.' },
+    { en:'School', ko:'학교', sentence:'I go to school by car.' },
+    { en:'Friend', ko:'친구', sentence:'You are my good friend.' },
+    { en:'Elephant', ko:'코끼리', sentence:'The elephant is big.' },
+    { en:'Butterfly', ko:'나비', sentence:'The butterfly can fly.' }
+  ];
+
+  var radioWordEl = $('radioWord');
+  var radioKoEl = $('radioKo');
+  var radioSentenceEl = $('radioSentence');
+  var radioCountEl = $('radioCount');
+  var radioStateEl = $('radioState');
+
+  var radioPlaying = false;
+  var radioIdx = 0;
+  var radioPhase = 0;
+  var radioToken = 0;
+
+  function voiceFor(lang){
+    try{
+      var list = window.speechSynthesis.getVoices() || [];
+      var pre = String(lang || 'en').slice(0, 2).toLowerCase();
+      for(var i = 0; i < list.length; i++){
+        if(String(list[i].lang || '').toLowerCase().indexOf(pre) === 0){ return list[i]; }
+      }
+    }catch(e){}
+    return null;
+  }
+
+  function speakLine(text, lang, rate, cb){
+    var done = false;
+    function finish(){
+      if(done){ return; }
+      done = true;
+      if(cb){ cb(); }
+    }
+    if(!canSpeak){ window.setTimeout(finish, 800); return; }
+    try{
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = lang || 'en-US';
+      u.rate = rate || 0.85;
+      u.pitch = 1.05;
+      u.volume = 1;
+      var v = voiceFor(lang);
+      if(v){ u.voice = v; }
+      u.onend = finish;
+      u.onerror = finish;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+      // onend가 오지 않는 기기에서도 다음 문장으로 넘어가게
+      window.setTimeout(finish, Math.max(1600, Math.round(String(text).length * 140)));
+    }catch(e){
+      window.setTimeout(finish, 800);
+    }
+  }
+
+  function radioItem(){ return ENGLISH_WORDS[radioIdx % ENGLISH_WORDS.length]; }
+
+  function renderRadio(){
+    var it = radioItem();
+    if(radioWordEl){ radioWordEl.textContent = it.en; }
+    if(radioKoEl){ radioKoEl.textContent = it.ko; }
+    if(radioSentenceEl){ radioSentenceEl.textContent = it.sentence; }
+    if(radioCountEl){
+      radioCountEl.textContent = (radioIdx % ENGLISH_WORDS.length + 1) + ' / ' + ENGLISH_WORDS.length;
+    }
+  }
+
+  function radioStep(){
+    if(!radioPlaying){ return; }
+    var it = radioItem();
+    var text, lang, rate;
+    if(radioPhase === 0){ text = it.en; lang = 'en-US'; rate = 0.75; }
+    else if(radioPhase === 1){ text = it.ko; lang = 'ko-KR'; rate = 0.95; }
+    else { text = it.sentence; lang = 'en-US'; rate = 0.7; }
+    var token = radioToken;
+    speakLine(text, lang, rate, function(){
+      if(!radioPlaying || token !== radioToken){ return; }
+      radioPhase++;
+      if(radioPhase >= 3){
+        radioPhase = 0;
+        radioIdx++;
+        renderRadio();
+        playTone(740, 0.06, 0);
+      }
+      window.setTimeout(radioStep, 180);
+    });
+  }
+
+  function startRadio(){
+    if(radioPlaying){ return; }
+    radioPlaying = true;
+    radioToken++;
+    radioPhase = 0;
+    if(radioStateEl){ radioStateEl.textContent = '🔊 재생 중'; }
+    renderRadio();
+    radioStep();
+  }
+
+  function stopRadio(){
+    if(radioPlaying){
+      radioPlaying = false;
+      radioToken++;
+      stopSpeech();
+    }
+    if(radioStateEl){ radioStateEl.textContent = '⏹ 정지'; }
+  }
+
+  on($('radioPlay'), 'click', function(){ interacted = true; startRadio(); });
+  on($('radioStop'), 'click', function(){ interacted = true; stopRadio(); });
+
+  /* =========================================================
+     12. 등원길 · 영어 동요 (자체 멜로디)
+     ========================================================= */
+  var NOTE_HZ = { 'C5':523.25, 'D5':587.33, 'E5':659.25, 'F5':698.46, 'G5':783.99, 'A5':880.00 };
+  var TWINKLE_NOTES = [
+    ['C5',1],['C5',1],['G5',1],['G5',1],['A5',1],['A5',1],['G5',2],
+    ['F5',1],['F5',1],['E5',1],['E5',1],['D5',1],['D5',1],['C5',2],
+    ['G5',1],['G5',1],['F5',1],['F5',1],['E5',1],['E5',1],['D5',2],
+    ['G5',1],['G5',1],['F5',1],['F5',1],['E5',1],['E5',1],['D5',2],
+    ['C5',1],['C5',1],['G5',1],['G5',1],['A5',1],['A5',1],['G5',2],
+    ['F5',1],['F5',1],['E5',1],['E5',1],['D5',1],['D5',1],['C5',2]
+  ];
+  var melodyPlaying = false;
+  var melodyNodes = [];
+  var melodyTimers = [];
+
+  function playMelodyNote(freq, delay, dur){
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC){ return; }
+      if(!audioCtx){ audioCtx = new AC(); }
+      if(audioCtx.state === 'suspended' && audioCtx.resume){ audioCtx.resume(); }
+      var t0 = audioCtx.currentTime + delay;
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, t0);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(0.2, t0 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.05);
+      melodyNodes.push(osc);
+    }catch(e){}
+  }
+
+  function stopMelody(){
+    melodyPlaying = false;
+    for(var i = 0; i < melodyNodes.length; i++){
+      try{ melodyNodes[i].stop(0); }catch(e){}
+    }
+    melodyNodes = [];
+    for(var k = 0; k < melodyTimers.length; k++){ window.clearTimeout(melodyTimers[k]); }
+    melodyTimers = [];
+    var btn = $('melodyTwinkle');
+    if(btn){ btn.textContent = '🔔 멜로디로 듣기'; btn.classList.remove('on'); }
+  }
+
+  function playTwinkle(){
+    stopMelody();
+    melodyPlaying = true;
+    var beat = 0.42;
+    var t = 0.15;
+    for(var i = 0; i < TWINKLE_NOTES.length; i++){
+      var n = TWINKLE_NOTES[i];
+      playMelodyNote(NOTE_HZ[n[0]], t, beat * n[1] * 0.92);
+      t += beat * n[1];
+    }
+    var btn = $('melodyTwinkle');
+    if(btn){ btn.textContent = '⏹ 멜로디 멈추기'; btn.classList.add('on'); }
+    speakLine('Twinkle, twinkle, little star. How I wonder what you are.', 'en-US', 0.75, null);
+    melodyTimers.push(window.setTimeout(function(){ stopMelody(); }, Math.round(t * 1000) + 1200));
+  }
+
+  on($('melodyTwinkle'), 'click', function(){
+    interacted = true;
+    if(melodyPlaying){ stopMelody(); } else { playTwinkle(); }
+  });
+
+  /* =========================================================
+     13. 하원길 · 잰잔한 영어 동화
+     ========================================================= */
+  var STORIES = [
+    { emoji:'🐢', title:'The Tortoise and the Hare', ko:'거북이와 토끼',
+      lines:[
+        { en:'A hare laughs at a slow tortoise.', ko:'토끼가 느린 거북이를 비웃었어요.' },
+        { en:'You are too slow, says the hare.', ko:'"너는 너무 느려." 토끼가 말했어요.' },
+        { en:'Let us have a race, says the tortoise.', ko:'"우리 경주해 볼래?" 거북이가 말했어요.' },
+        { en:'The race begins. The hare runs very fast.', ko:'경주가 시작됐어요. 토끼는 아주 빨리 달렸어요.' },
+        { en:'The hare is far ahead, so it stops to take a nap.', ko:'토끼는 앞서 있으니 낮잠을 잤어요.' },
+        { en:'The tortoise keeps walking, step by step.', ko:'거북이는 한 걸음씩 계속 걸었어요.' },
+        { en:'The hare wakes up, but it is too late.', ko:'토끼가 깼지만 너무 늦었어요.' },
+        { en:'The tortoise wins the race. Slow and steady wins!', ko:'거북이가 이겼어요. 천천히 꾸준히가 이기는 거예요!' }
+      ] },
+    { emoji:'🐷', title:'The Three Little Pigs', ko:'아기 돼지 삼 형제',
+      lines:[
+        { en:'Three little pigs leave home to build their own houses.', ko:'아기 돼지 삼 형제가 집을 지으렌 나섰어요.' },
+        { en:'The first pig builds a house of straw.', ko:'첫째 돼지는 짚으로 집을 지었어요.' },
+        { en:'The second pig builds a house of sticks.', ko:'둘째 돼지는 나뭇가지로 집을 지었어요.' },
+        { en:'The third pig builds a house of bricks.', ko:'셋째 돼지는 벽돌로 튼튼한 집을 지었어요.' },
+        { en:'A big bad wolf comes to the straw house. Little pig, let me in!', ko:'나쁜 늑대가 와서 "아기 돼지야, 문 열어!" 하고 말했어요.' },
+        { en:'He huffs and puffs and blows the house down.', ko:'늑대가 후~ 하고 불자 짚집이 날아갔어요.' },
+        { en:'The stick house falls down too.', ko:'나뭇가지 집도 무너졌어요.' },
+        { en:'But the brick house is strong. The wolf cannot blow it down.', ko:'하지만 벽돌 집은 튼튼해서 늑대가 무너뜨릴 수 없었어요.' },
+        { en:'The three little pigs live happily together.', ko:'아기 돼지 삼 형제는 사이좋게 행복하게 살았어요.' }
+      ] },
+    { emoji:'🦢', title:'The Ugly Duckling', ko:'미운 오리 새끼',
+      lines:[
+        { en:'A little duckling looks different from the others.', ko:'한 아기 오리가 다른 오리들과 다르게 생겼어요.' },
+        { en:'You are ugly, say the other ducks.', ko:'"너는 못생겼어." 다른 오리들이 말했어요.' },
+        { en:'The sad duckling swims away all alone.', ko:'슬톤 아기 오리는 혼자 살틍살틍 헤어 나갔어요.' },
+        { en:'Spring comes, and the duckling grows bigger.', ko:'봄이 오고 아기 오리는 더 자랐어요.' },
+        { en:'It looks at the water and sees a beautiful swan.', ko:'물을 보니 고운 백조가 비쳤어요.' },
+        { en:'It was a swan all along. Everyone loves the swan.', ko:'사실은 처음부터 백조였어요. 모두가 백조를 사랑했어요.' }
+      ] }
+  ];
+
+  var storyTitleEl = $('storyTitle');
+  var storyTitleKoEl = $('storyTitleKo');
+  var storyLineEl = $('storyLine');
+  var storyKoLineEl = $('storyKoLine');
+  var storyProgressEl = $('storyProgress');
+  var storyStateEl = $('storyState');
+  var storyListEl = $('storyList');
+  var storyKoBtn = $('storyKoBtn');
+
+  var storyIdx = 0;
+  var storyLineIdx = 0;
+  var storyPlaying = false;
+  var storyToken = 0;
+  var storyKoOn = true;
+
+  function currentStory(){ return STORIES[storyIdx] || STORIES[0]; }
+
+  function renderStory(){
+    var s = currentStory();
+    var idx = Math.min(storyLineIdx, s.lines.length - 1);
+    var ln = s.lines[idx] || s.lines[0];
+    if(storyTitleEl){ storyTitleEl.textContent = s.title; }
+    if(storyTitleKoEl){ storyTitleKoEl.textContent = s.ko; }
+    if(storyLineEl){ storyLineEl.textContent = ln.en; }
+    if(storyKoLineEl){ storyKoLineEl.textContent = ln.ko; }
+    if(storyProgressEl){ storyProgressEl.textContent = (idx + 1) + ' / ' + s.lines.length; }
+    renderStoryList();
+  }
+
+  function renderStoryList(){
+    if(!storyListEl){ return; }
+    storyListEl.innerHTML = '';
+    for(var i = 0; i < STORIES.length; i++){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'story-chip' + (i === storyIdx ? ' active' : '');
+      b.setAttribute('data-story', String(i));
+      b.textContent = STORIES[i].emoji + '  ' + STORIES[i].ko;
+      (function(idx, btn){
+        on(btn, 'click', function(){ selectStory(idx); });
+      })(i, b);
+      storyListEl.appendChild(b);
+    }
+  }
+
+  function selectStory(i){
+    interacted = true;
+    storyIdx = (i >= 0 && i < STORIES.length) ? i : 0;
+    storyLineIdx = 0;
+    stopStory();
+    renderStory();
+    playTone(520, 0.08, 0);
+  }
+
+  function storyStep(){
+    if(!storyPlaying){ return; }
+    var s = currentStory();
+    if(storyLineIdx >= s.lines.length){ finishStory(); return; }
+    renderStory();
+    var ln = s.lines[storyLineIdx];
+    var token = storyToken;
+    speakLine(ln.en, 'en-US', 0.85, function(){
+      if(!storyPlaying || token !== storyToken){ return; }
+      if(storyKoOn){
+        speakLine(ln.ko, 'ko-KR', 0.95, function(){
+          if(!storyPlaying || token !== storyToken){ return; }
+          storyLineIdx++;
+          window.setTimeout(storyStep, 240);
+        });
+      } else {
+        storyLineIdx++;
+        window.setTimeout(storyStep, 240);
+      }
+    });
+  }
+
+  function finishStory(){
+    storyPlaying = false;
+    storyLineIdx = 0;
+    if(storyStateEl){ storyStateEl.textContent = '🌙 다 들었어요'; }
+    renderStory();
+  }
+
+  function startStory(){
+    if(storyPlaying){ return; }
+    storyPlaying = true;
+    storyToken++;
+    storyLineIdx = 0;
+    if(storyStateEl){ storyStateEl.textContent = '🌙 재생 중'; }
+    playTone(520, 0.1, 0);
+    storyStep();
+  }
+
+  function stopStory(){
+    if(storyPlaying){
+      storyPlaying = false;
+      storyToken++;
+      stopSpeech();
+    }
+    if(storyStateEl){ storyStateEl.textContent = '⏹ 정지'; }
+  }
+
+  function setStoryKo(onOff){
+    storyKoOn = !!onOff;
+    if(storyKoBtn){
+      storyKoBtn.textContent = storyKoOn ? '🇰🇷 한국어 해설 함계 (켜짐)' : '🇰🇷 한국어 해설 함계 (꺼짐)';
+      storyKoBtn.setAttribute('aria-pressed', storyKoOn ? 'true' : 'false');
+      if(storyKoOn){ storyKoBtn.classList.add('on'); } else { storyKoBtn.classList.remove('on'); }
+    }
+    if(storyKoLineEl){
+      if(storyKoOn){ storyKoLineEl.classList.remove('hidden'); }
+      else { storyKoLineEl.classList.add('hidden'); }
+    }
+  }
+
+  on($('storyPlay'), 'click', function(){ interacted = true; startStory(); });
+  on($('storyStop'), 'click', function(){ interacted = true; stopStory(); });
+  on(storyKoBtn, 'click', function(){ interacted = true; setStoryKo(!storyKoOn); });
+
+  renderRadio();
+  renderStory();
+  setStoryKo(true);
+
+  /* =========================================================
+     14. 시작
      ========================================================= */
   renderStars();
   renderChips();
@@ -1550,6 +2256,7 @@
   // 페이지를 떠날 때 말소리 정리
   on(window, 'pagehide', function(){
     try{ if(canSpeak){ window.speechSynthesis.cancel(); } }catch(e){}
+    try{ stopRadio(); stopStory(); stopMelody(); }catch(e){}
   });
 
 })();
