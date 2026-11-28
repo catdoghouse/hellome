@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>layout check</title>
+<style>
+  body{ margin:0; font:13px/1.4 -apple-system,sans-serif; background:#222; color:#eee; }
+  #report{ position:fixed; inset:0 0 auto 0; margin:0; padding:8px 12px; white-space:pre-wrap; background:#111; z-index:5; max-height:40vh; overflow:auto; font:12px/1.45 monospace; }
+  #frames{ position:absolute; top:0; left:0; display:flex; gap:12px; padding:12px; align-items:flex-start; }
+  iframe{ border:2px solid #0f0; background:#fff; flex:0 0 auto; }
+  .cap{ color:#0f0; font:12px monospace; }
+  .col{ display:flex; flex-direction:column; gap:4px; }
+</style>
+</head>
+<body>
+<pre id="report">measuring…</pre>
+<div id="frames"></div>
+<script>
+var SIZES = [[375,667],[390,844],[360,640],[375,600]];
+var out = [];
+
+function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+function measure(win, label){
+  var d = win.document;
+  function rect(sel){
+    var el = d.querySelector(sel);
+    if(!el) return null;
+    var r = el.getBoundingClientRect();
+    return { t: Math.round(r.top), b: Math.round(r.bottom), h: Math.round(r.height) };
+  }
+  var btn = d.getElementById('nextBtn');
+  var br = btn.getBoundingClientRect();
+  var nextShown = !btn.classList.contains('hidden');
+  return {
+    state: label,
+    vw: win.innerWidth,
+    vh: win.innerHeight,
+    scrollH: d.documentElement.scrollHeight,
+    overflow: Math.max(0, d.documentElement.scrollHeight - win.innerHeight),
+    header: rect('header.top'),
+    tabs: rect('.tabs'),
+    progress: rect('.progress-row'),
+    card: rect('#quizCard'),
+    emoji: rect('#qEmoji'),
+    actions: rect('.q-actions'),
+    hint: rect('#hintText:not(.hidden)'),
+    options: rect('#options'),
+    feedback: rect('#feedback.ok, #feedback.no'),
+    next: nextShown ? { t: Math.round(br.top), b: Math.round(br.bottom), h: Math.round(br.height) } : null,
+    nextFullyVisible: nextShown ? (br.bottom <= win.innerHeight + 0.5 && br.top >= 0) : null
+  };
+}
+
+async function run(w, h){
+  var col = document.createElement('div');
+  col.className = 'col';
+  var cap = document.createElement('div');
+  cap.className = 'cap';
+  var f = document.createElement('iframe');
+  f.width = w; f.height = h;
+  cap.textContent = w + '×' + h;
+  col.appendChild(cap); col.appendChild(f);
+  document.getElementById('frames').appendChild(col);
+
+  await new Promise(function(res){ f.onload = res; f.src = './seowon-hangul/?cb=' + Date.now(); });
+  await wait(500);
+  var win = f.contentWindow, d = f.contentDocument;
+
+  out.push(Object.assign(measure(win, 'start ' + w + 'x' + h)));
+
+  d.getElementById('startBtn').click();
+  await wait(600);
+  out.push(Object.assign(measure(win, 'quiz ' + w + 'x' + h)));
+
+  d.getElementById('hintBtn').click();
+  await wait(300);
+  out.push(Object.assign(measure(win, 'hint ' + w + 'x' + h)));
+
+  var opts = [].slice.call(d.querySelectorAll('#options .option'));
+  for(var i = 0; i < opts.length; i++){
+    opts[i].click();
+    await wait(120);
+    if(!d.getElementById('nextBtn').classList.contains('hidden')) break;
+  }
+  await wait(500);
+  out.push(Object.assign(measure(win, 'answered ' + w + 'x' + h)));
+
+  // also try a wrong answer path on a fresh question after next
+  d.getElementById('nextBtn').click();
+  await wait(500);
+  var opts2 = [].slice.call(d.querySelectorAll('#options .option'));
+  if(opts2.length){
+    // click a wrong one first (wrong ones get 'wrong' class)
+    opts2[0].click();
+    await wait(400);
+    out.push(Object.assign(measure(win, 'wrong ' + w + 'x' + h)));
+  }
+  document.getElementById('report').textContent = out.map(function(o){
+    return JSON.stringify(o);
+  }).join('\n');
+}
+
+(async function(){
+  for(var i = 0; i < SIZES.length; i++){
+    try{ await run(SIZES[i][0], SIZES[i][1]); }
+    catch(e){ out.push({error: String(e), size: SIZES[i].join('x')}); }
+  }
+  var lines = out.map(function(o){ return JSON.stringify(o); });
+  if(!out.some(function(o){ return o.error; })){ lines.push('DONE'); }
+  document.getElementById('report').textContent = lines.join('\n');
+})();
+</script>
+</body>
+</html>
